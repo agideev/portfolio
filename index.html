@@ -1,0 +1,791 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Agi Dev — Portfolio</title>
+
+  <!-- Tailwind CSS v4 (compilado localmente) -->
+  <link rel="stylesheet" href="./assets/css/output.css" />
+
+  <!-- Google Fonts: Poppins -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Poppins', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Começa mostrando só o hambúrguer */
+    #menu-toggle .icon-close { display: none; }
+
+    /* Quando aberto: esconde hambúrguer, mostra X */
+    #menu-toggle[aria-expanded="true"] .icon-menu  { display: none; }
+    #menu-toggle[aria-expanded="true"] .icon-close { display: block; }
+
+
+    /* ============================================
+       ANIMAÇÕES DE ENTRADA (fade + translate)
+       ============================================ */
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(24px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .hero-label,
+    .hero-sub,
+    .hero-buttons {
+      opacity: 0;
+      animation: fadeUp 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Cascata: cada elemento entra um pouco depois */
+    .hero-label   { animation-delay: 0.1s; }
+    .hero-sub     { animation-delay: 0.9s; }   /* espera o typewriter */
+    .hero-buttons { animation-delay: 1.1s; }
+
+    /* Ponto decorativo pulsando sutil */
+    .hero-dot {
+      animation: pulseDot 2s ease-in-out infinite;
+    }
+    @keyframes pulseDot {
+      0%, 100% { transform: scale(1);   opacity: 1; }
+      50%      { transform: scale(0.6); opacity: 0.4; }
+    }
+
+    /* ============================================
+       EFEITO DE DIGITAÇÃO (typewriter)
+       ============================================ */
+
+    .typewriter {
+      display: inline;
+    }
+
+    /* Caret piscando — estilo terminal editorial */
+    .typewriter-caret {
+      display: inline-block;
+      width: 3px;
+      height: 0.9em;
+      margin-left: 6px;
+      background-color: #000;
+      vertical-align: -0.05em;
+      animation: blink 1s step-end infinite;
+    }
+
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50%      { opacity: 0; }
+    }
+
+    /* Quando termina de digitar, para o caret (opcional) */
+    .typewriter-caret.is-done {
+      animation: none;
+      opacity: 0.25;
+    }
+
+
+    /* ============================================
+       ABOUT — entrada do título + typewriter
+       ============================================ */
+
+    .about-title {
+      opacity: 0;
+      transform: translateY(12px);
+      transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .about-title.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Caret do parágrafo — mesma linguagem do hero */
+    .about-caret {
+      display: inline-block;
+      width: 2px;
+      height: 0.85em;
+      margin-left: 4px;
+      background-color: #1f2937; /* gray-800 */
+      vertical-align: -0.08em;
+      opacity: 0;
+      animation: aboutBlink 1s step-end infinite;
+      animation-play-state: paused;
+    }
+
+    .about-caret.is-typing {
+      opacity: 1;
+      animation-play-state: running;
+    }
+
+    .about-caret.is-done {
+      animation: none;
+      opacity: 0.25;
+    }
+
+    @keyframes aboutBlink {
+      0%, 100% { opacity: 1; }
+      50%      { opacity: 0; }
+    }
+
+
+    /* Palavras começam invisíveis, mas JÁ ocupam espaço (sem reflow) */
+    .tw-word {
+      opacity: 0;
+      transition: opacity 0.35s ease;
+    }
+
+    .tw-word.is-shown {
+      opacity: 1;
+    }
+  </style>
+
+</head>
+
+<body class="bg-white text-black antialiased selection:bg-black selection:text-white">
+
+  <!-- NAVIGATION -->
+  <nav class="fixed top-0 left-0 w-full z-50 bg-white border-b border-black">
+    <div class="max-w-5xl mx-auto px-6 h-16 flex items-center justify-between">
+      <!-- Logo -->
+      <a href="#" class="text-lg font-semibold tracking-tight hover:opacity-60 transition-opacity flex items-center gap-2">
+        <i data-lucide="code-2" class="w-5 h-5"></i>
+        Agi Dev
+      </a>
+
+      <!-- Desktop nav -->
+      <div class="hidden md:flex items-center gap-8 text-sm font-medium">
+        <a href="#about" class="hover:opacity-60 transition-opacity flex items-center gap-1.5">
+          <i data-lucide="user" class="w-4 h-4"></i>
+          About
+        </a>
+        <a href="#skills" class="hover:opacity-60 transition-opacity flex items-center gap-1.5">
+          <i data-lucide="braces" class="w-4 h-4"></i>
+          Skills
+        </a>
+        <a href="#projects" class="hover:opacity-60 transition-opacity flex items-center gap-1.5">
+          <i data-lucide="folder" class="w-4 h-4"></i>
+          Projects
+        </a>
+        <a href="#contact" class="hover:opacity-60 transition-opacity flex items-center gap-1.5">
+          <i data-lucide="mail" class="w-4 h-4"></i>
+          Contact
+        </a>
+      </div>
+
+      <!-- Mobile toggle -->
+      <button
+        id="menu-toggle"
+        aria-label="Toggle menu"
+        aria-expanded="false"
+        class="md:hidden w-10 h-10 flex items-center justify-center border border-black hover:bg-black hover:text-white transition-colors"
+      >
+        <i data-lucide="menu" class="w-5 h-5 icon-menu"></i>
+        <i data-lucide="x"    class="w-5 h-5 icon-close"></i>
+      </button>
+    </div>
+
+    <!-- Mobile menu (slide-down animado) -->
+    <div
+      id="mobile-menu"
+      class="md:hidden overflow-hidden max-h-0 transition-all duration-300 ease-in-out border-t border-black"
+    >
+      <div class="px-6 py-3 flex flex-col gap-1 text-sm font-medium">
+        <a href="#about" class="flex items-center gap-3 px-3 py-3 rounded-lg hover:bg-black hover:text-white transition-colors">
+          <i data-lucide="user" class="w-4 h-4"></i>
+          About
+        </a>
+        <a href="#skills" class="flex items-center gap-3 px-3 py-3 rounded-lg hover:bg-black hover:text-white transition-colors">
+          <i data-lucide="braces" class="w-4 h-4"></i>
+          Skills
+        </a>
+        <a href="#projects" class="flex items-center gap-3 px-3 py-3 rounded-lg hover:bg-black hover:text-white transition-colors">
+          <i data-lucide="folder" class="w-4 h-4"></i>
+          Projects
+        </a>
+        <a href="#contact" class="flex items-center gap-3 px-3 py-3 rounded-lg hover:bg-black hover:text-white transition-colors">
+          <i data-lucide="mail" class="w-4 h-4"></i>
+          Contact
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- MAIN CONTAINER -->
+  <main class="pt-16">
+
+    <!-- HERO -->
+    <header class="min-h-[85vh] flex items-center border-b border-black overflow-hidden">
+      <div class="max-w-5xl mx-auto px-6 py-20 w-full">
+
+        <!-- Label -->
+        <p class="hero-label text-sm font-medium uppercase tracking-[0.2em] text-gray-500 mb-6 flex items-center gap-2">
+          <span class="hero-dot inline-block w-2 h-2 bg-black rounded-full"></span>
+          Full Stack Developer
+        </p>
+
+        <!-- Título com efeito de digitação -->
+        <h1 class="text-5xl sm:text-6xl md:text-7xl font-bold leading-[1.05] tracking-tight max-w-3xl mb-8">
+          <span id="typewriter" class="typewriter" aria-label="I build functional and modern web experiences."></span>
+          <span class="typewriter-caret" aria-hidden="true"></span>
+        </h1>
+
+        <!-- Subtítulo -->
+        <p class="hero-sub text-lg sm:text-xl text-gray-600 max-w-xl leading-relaxed mb-10">
+          Vue.js · PHP · Node.js · Python · Docker · Git. Focused on organized code and continuous learning.
+        </p>
+
+        <!-- Botões -->
+        <div class="hero-buttons flex flex-row flex-nowrap gap-3 sm:gap-4 w-full sm:w-auto">
+          <a href="#projects"
+             class="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 bg-black text-white px-4 sm:px-8 py-3.5 text-xs sm:text-sm font-semibold tracking-wide whitespace-nowrap hover:bg-gray-800 transition-colors">
+            <i data-lucide="layout-grid" class="w-4 h-4 shrink-0"></i>
+            View projects
+          </a>
+          <a href=""
+             class="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 border border-black px-4 sm:px-8 py-3.5 text-xs sm:text-sm font-semibold tracking-wide whitespace-nowrap hover:bg-black hover:text-white transition-colors">
+            <i data-lucide="download" class="w-4 h-4 shrink-0"></i>
+            Download resume
+          </a>
+        </div>
+
+      </div>
+    </header>
+
+    <!-- ABOUT -->
+    <section id="about" class="border-b border-black">
+      <div class="max-w-5xl mx-auto px-6 py-24 grid md:grid-cols-[200px_1fr] gap-10">
+
+        <h2 class="about-title text-xs font-semibold uppercase tracking-[0.25em] text-gray-800 md:pt-2 flex items-center gap-3">
+          <span class="w-1 h-4 bg-gradient-to-b from-gray-900 to-gray-300 rounded-full"></span>
+          About
+        </h2>
+
+        <div class="grid md:grid-cols-[1fr_260px] gap-10 md:gap-14 items-start">
+
+          <!-- Texto -->
+          <div class="order-2 md:order-1 max-w-2xl">
+            <p class="about-text text-xl sm:text-2xl leading-relaxed font-light text-gray-800 min-h-[8.5em] sm:min-h-[7.5em]">
+              <span id="about-typewriter" aria-label="I'm Agi Dev, a 19-year-old developer from Mozambique with over 4 years of experience. I work with Vue.js on the frontend and PHP, Node.js, and Python on the backend. I use Git for version control and Docker for consistent environments. I'm focused on building functional web applications with organized code and continuous learning."></span><span class="about-caret" aria-hidden="true"></span>
+            </p>
+          </div>
+
+          <!-- Foto -->
+          <div class="order-1 md:order-2 about-photo flex md:justify-end justify-center">
+            <div class="relative w-44 sm:w-52 md:w-full max-w-[260px]">
+              <div class="absolute inset-0 translate-x-2 translate-y-2 border border-black -z-10" aria-hidden="true"></div>
+              <img
+                src="assets/img/agidev.jpg"
+                alt="Portrait of Agi Dev"
+                loading="lazy"
+                class="w-full aspect-[1/1] object-cover border border-black grayscale hover:grayscale-0 transition-all duration-500"
+              />
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills" class="border-b border-black">
+      <div class="max-w-5xl mx-auto px-6 py-24 grid md:grid-cols-[200px_1fr] gap-10">
+
+        <h2 class="skills-title text-xs font-semibold uppercase tracking-[0.25em] text-gray-800 md:pt-2 flex items-center gap-3">
+          <span class="w-1 h-4 bg-gradient-to-b from-gray-900 to-gray-300 rounded-full"></span>
+          Skills
+        </h2>
+
+        <div class="space-y-12">
+
+          <!-- Technologies -->
+          <div class="skill-group">
+            <h3 class="text-xs font-semibold uppercase tracking-[0.2em] text-gray-400 mb-4 flex items-center gap-2">
+              <i data-lucide="code" class="w-3.5 h-3.5"></i>
+              Technologies
+            </h3>
+
+            <div class="grid grid-cols-2 gap-3 sm:flex sm:flex-wrap">
+              <span class="border border-black px-4 sm:px-5 py-2.5 text-xs sm:text-sm font-medium tracking-wide hover:bg-black hover:text-white transition-colors cursor-default inline-flex items-center justify-center sm:justify-start gap-2 text-center">
+                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/vuejs/vuejs-original.svg" alt="Vue.js" class="w-4 h-4 shrink-0" />
+                Vue.js
+              </span>
+              <span class="border border-black px-4 sm:px-5 py-2.5 text-xs sm:text-sm font-medium tracking-wide hover:bg-black hover:text-white transition-colors cursor-default inline-flex items-center justify-center sm:justify-start gap-2 text-center">
+                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/php/php-original.svg" alt="PHP" class="w-4 h-4 shrink-0" />
+                PHP
+              </span>
+              <span class="border border-black px-4 sm:px-5 py-2.5 text-xs sm:text-sm font-medium tracking-wide hover:bg-black hover:text-white transition-colors cursor-default inline-flex items-center justify-center sm:justify-start gap-2 text-center">
+                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/nodejs/nodejs-original.svg" alt="Node.js" class="w-4 h-4 shrink-0" />
+                Node.js
+              </span>
+              <span class="border border-black px-4 sm:px-5 py-2.5 text-xs sm:text-sm font-medium tracking-wide hover:bg-black hover:text-white transition-colors cursor-default inline-flex items-center justify-center sm:justify-start gap-2 text-center">
+                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/python/python-original.svg" alt="Python" class="w-4 h-4 shrink-0" />
+                Python
+              </span>
+              <span class="border border-black px-4 sm:px-5 py-2.5 text-xs sm:text-sm font-medium tracking-wide hover:bg-black hover:text-white transition-colors cursor-default inline-flex items-center justify-center sm:justify-start gap-2 text-center">
+                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/docker/docker-original.svg" alt="Docker" class="w-4 h-4 shrink-0" />
+                Docker
+              </span>
+              <span class="border border-black px-4 sm:px-5 py-2.5 text-xs sm:text-sm font-medium tracking-wide hover:bg-black hover:text-white transition-colors cursor-default inline-flex items-center justify-center sm:justify-start gap-2 text-center">
+                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/git/git-original.svg" alt="Git" class="w-4 h-4 shrink-0" />
+                Git
+              </span>
+            </div>
+          </div>
+
+          <!-- Languages -->
+          <div class="skill-group">
+            <h3 class="text-xs font-semibold uppercase tracking-[0.2em] text-gray-400 mb-4 flex items-center gap-2">
+              <i data-lucide="languages" class="w-3.5 h-3.5"></i>
+              Languages
+            </h3>
+
+            <div class="grid grid-cols-2 gap-3 sm:flex sm:flex-wrap">
+              <span class="border border-black px-4 sm:px-5 py-2.5 text-xs sm:text-sm font-medium tracking-wide hover:bg-black hover:text-white transition-colors cursor-default inline-flex items-center justify-center sm:justify-start gap-2 text-center">
+                <i data-lucide="globe" class="w-4 h-4 shrink-0"></i>
+                Portuguese — Fluent
+              </span>
+              <span class="border border-black px-4 sm:px-5 py-2.5 text-xs sm:text-sm font-medium tracking-wide hover:bg-black hover:text-white transition-colors cursor-default inline-flex items-center justify-center sm:justify-start gap-2 text-center">
+                <i data-lucide="globe" class="w-4 h-4 shrink-0"></i>
+                English — Basic
+              </span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects" class="border-b border-black bg-white">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 py-16 sm:py-24">
+
+        <!-- Header -->
+        <div class="flex items-center justify-between mb-10 sm:mb-14">
+          <div>
+            <p class="text-xs font-semibold uppercase tracking-[0.2em] text-gray-400 mb-2">
+              Portfolio
+            </p>
+
+            <h2 class="text-3xl sm:text-4xl font-semibold tracking-tight">
+              Projects<span class="text-gray-400">.</span>
+            </h2>
+          </div>
+
+          <i data-lucide="folder-git-2"
+             class="w-7 h-7 text-gray-400"></i>
+        </div>
+
+        <!-- Projects Grid -->
+        <div
+          id="projects-container"
+          class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
+        >
+          <p class="col-span-full text-sm text-gray-400">
+            Loading projects...
+          </p>
+        </div>
+
+        <!-- Empty / Error State -->
+        <div id="projects-message" class="hidden text-sm text-gray-400 mt-8"></div>
+
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact">
+      <div class="max-w-5xl mx-auto px-6 py-24 grid md:grid-cols-[200px_1fr] gap-10">
+        <h2 class="text-xs font-semibold uppercase tracking-[0.25em] text-gray-800 md:pt-2 flex items-center gap-3">
+          <span class="w-1 h-4 bg-gradient-to-b from-gray-900 to-gray-300 rounded-full"></span>
+          Contact
+        </h2>
+        <div class="space-y-5">
+          <a href="mailto:agi.abudo.mz@gmail.com" class="block text-xl sm:text-2xl font-light hover:opacity-60 transition-opacity inline-flex items-center gap-3">
+            <i data-lucide="mail" class="w-5 h-5"></i>
+            agi.abudo.mz@gmail.com
+          </a>
+          <div class="flex flex-col sm:flex-row gap-4 text-sm font-medium">
+            <!-- GitHub: ícone da Simple Icons -->
+            <a href="https://github.com/agideev" class="underline underline-offset-4 decoration-1 hover:opacity-60 transition-opacity inline-flex items-center gap-2">
+              <img src="https://cdn.simpleicons.org/github/000000" alt="GitHub" class="w-4 h-4" />
+              GitHub
+            </a>
+            <!-- LinkedIn: ícone da Simple Icons -->
+            <a href="" class="underline underline-offset-4 decoration-1 hover:opacity-60 transition-opacity inline-flex items-center gap-2">
+              <!-- Exemplo usando o CDN do theSVG -->
+              <img src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/linkedin/default.svg" alt="LinkedIn" class="w-4 h-4" />
+              LinkedIn
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Lucide Icons (CDN) -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>
+    lucide.createIcons();
+  </script>
+
+  <!-- Render Projects:Script -->
+  <script>
+    // ----------------------------------------
+    // Configuration
+    // ----------------------------------------
+
+    const PROJECTS_URL = 'projects.json';
+    const IMAGE_FALLBACK = 'assets/img/placeholder.png';
+
+    const projectsContainer = document.getElementById('projects-container');
+    const projectsMessage = document.getElementById('projects-message');
+
+    // ----------------------------------------
+    // Helpers
+    // ----------------------------------------
+
+    function escapeHTML(value) {
+      return String(value ?? '').replace(/[&<>"']/g, char => ({
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        '"': '&quot;',
+        "'": '&#039;'
+      })[char]);
+    }
+
+    function safeURL(value, fallback = '') {
+      if (typeof value !== 'string' || !value.trim()) {
+        return fallback;
+      }
+
+      try {
+        const url = new URL(value, window.location.origin);
+
+        if (!['http:', 'https:'].includes(url.protocol)) {
+          return fallback;
+        }
+
+        return url.href;
+      } catch {
+        return fallback;
+      }
+    }
+
+    // ----------------------------------------
+    // Project Card
+    // ----------------------------------------
+
+    function renderProject(project) {
+      const name = escapeHTML(project.name || 'Untitled Project');
+
+      const image = project.image;
+
+
+      const techIconMap = {
+        // Suas tecnologias
+        'PHP': 'php',
+        'MySQL': 'mysql',
+        'Tailwind CSS': 'tailwindcss', // O Devicon usa "tailwindcss"
+        'Vue.js': 'vuejs',
+        'Node.js': 'nodejs',
+        'Python': 'python',
+        'Docker': 'docker',
+        'Git': 'git',
+
+        // Outras comuns para exemplo
+        'JavaScript': 'javascript',
+        'TypeScript': 'typescript',
+        'React': 'react',
+        'Laravel': 'laravel',
+        'PostgreSQL': 'postgresql',
+        'MongoDB': 'mongodb',
+        'HTML5': 'html5',
+        'CSS3': 'css3',
+      };
+
+      const technologies = Array.isArray(project.technologies)
+    ? project.technologies.map(tech => {
+        // 1. Limpa o nome para buscar no mapa (ex: "Tailwind CSS" -> "tailwindcss")
+        const normalizedName = tech.toLowerCase().replace(/[\s.]/g, '');
+
+        // 2. Busca o nome do ícone no mapa (fallback: usa o nome normalizado)
+        //    A chave do mapa precisa bater com o nome normalizado ou o original.
+        //    Para simplificar, vamos usar o nome original como chave e o valor como o ID do ícone.
+        const iconId = techIconMap[tech] || tech.toLowerCase();
+
+        // 3. Monta a URL do ícone (usando o CDN do Devicon que você já usa)
+        const iconUrl = `https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/${iconId}/${iconId}-original.svg`;
+
+        // 4. Retorna o HTML do ícone + o nome
+        return `
+          <span class="inline-flex items-center gap-1.5">
+            <img src="${iconUrl}" alt="${tech}" class="w-3.5 h-3.5"
+                 onerror="this.style.display='none'" />
+            ${escapeHTML(tech)}
+          </span>
+        `;
+    }).join(' · ') // Mantém o separador que você já tinha
+    : '';
+
+      const demo = safeURL(project.demo);
+      const github = safeURL(project.github);
+
+      return `
+        <article class="group flex flex-col border border-gray-200
+                        hover:border-black transition-colors duration-300">
+
+          <!-- Image -->
+          <div class="aspect-video overflow-hidden bg-gray-100">
+            <img
+              src="${image}"
+              alt="${name}"
+              loading="lazy"
+              class="w-full h-full object-cover transition-transform
+                     duration-500 group-hover:scale-105"
+              onerror="this.onerror=null; this.src='${IMAGE_FALLBACK}'"
+            >
+          </div>
+
+          <!-- Content -->
+          <div class="flex flex-1 flex-col p-5">
+
+            <!-- Title -->
+            <h3 class="text-xl font-semibold tracking-tight mb-2">
+              ${name}
+            </h3>
+
+            <!-- Technologies -->
+            <p class="text-[0.65rem] uppercase tracking-wider
+                      font-medium text-gray-400 mb-5">
+              ${technologies || 'Personal Project'}
+            </p>
+
+            <!-- Description -->
+            <div class="space-y-3 text-sm leading-relaxed text-gray-600 flex-1">
+              ${project.description ? `
+                <p>
+                  ${escapeHTML(project.description)}
+                </p>
+              ` : ''}
+            </div>
+
+              <!-- Links / Ações -->
+              ${(demo || github) ? `
+                <div class="mt-6 pt-4 border-t border-gray-100
+                            flex flex-col sm:flex-row gap-3">
+
+                  ${demo ? `
+                    <a href="${escapeHTML(demo)}"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       class="inline-flex items-center justify-center gap-2 flex-1
+                              px-4 py-2.5 text-sm font-medium
+                              bg-black text-white
+                              hover:bg-gray-800 transition-colors
+                              focus:outline-none focus:ring-2 focus:ring-black focus:ring-offset-2">
+                      <i data-lucide="external-link" class="w-4 h-4"></i>
+                      Demo
+                    </a>
+                  ` : ''}
+
+                  ${github ? `
+                    <a href="${escapeHTML(github)}"
+                     target="_blank"
+                     rel="noopener noreferrer"
+                     class="inline-flex items-center justify-center gap-2 flex-1
+                            px-4 py-2.5 text-sm font-medium
+                            border border-gray-200 bg-white text-gray-800
+                            hover:border-gray-400 hover:bg-gray-50 transition-colors
+                            focus:outline-none focus:ring-2 focus:ring-gray-300 focus:ring-offset-2">
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                      <path fill-rule="evenodd" clip-rule="evenodd"
+                        d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.438 9.8 8.205 11.387.6.113.82-.258.82-.577
+                           0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61-.546-1.387-1.333-1.756-1.333-1.756
+                           -1.09-.744.083-.729.083-.729 1.205.084 1.84 1.236 1.84 1.236 1.07 1.835 2.807 1.305 3.492.998
+                           .108-.776.417-1.305.76-1.605-2.665-.3-5.467-1.334-5.467-5.93 0-1.31.468-2.38 1.235-3.22
+                           -.123-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.3 1.23.957-.266 1.983-.399 3.003-.404
+                           1.02.005 2.047.138 3.006.404 2.29-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176
+                           .77.84 1.233 1.91 1.233 3.22 0 4.61-2.807 5.625-5.48 5.92.43.37.823 1.102.823 2.222
+                           0 1.606-.015 2.898-.015 3.293 0 .32.216.694.825.576C20.565 21.795 24 17.295 24 12
+                           c0-6.63-5.37-12-12-12z"/>
+                    </svg>
+                    Github
+                  </a>
+                  ` : ''}
+
+                </div>
+              ` : ''}
+          </div>
+        </article>
+      `;
+    }
+
+    // ----------------------------------------
+    // Load Projects
+    // ----------------------------------------
+
+    async function loadProjects() {
+      try {
+        const response = await fetch(PROJECTS_URL, {
+          cache: 'no-cache'
+        });
+
+        if (!response.ok) {
+          throw new Error(`Failed to load projects: ${response.status}`);
+        }
+
+        const projects = await response.json();
+
+        if (!Array.isArray(projects)) {
+          throw new Error('Invalid projects.json format.');
+        }
+
+        if (projects.length === 0) {
+          projectsContainer.innerHTML = '';
+
+          projectsMessage.textContent = 'No projects available yet.';
+          projectsMessage.classList.remove('hidden');
+
+          return;
+        }
+
+        projectsContainer.innerHTML = projects
+          .map(renderProject)
+          .join('');
+
+        window.lucide?.createIcons();
+
+      } catch (error) {
+        console.error(error);
+
+        projectsContainer.innerHTML = '';
+
+        projectsMessage.textContent = 'Unable to load projects. Please try again later.';
+        projectsMessage.classList.remove('hidden');
+      }
+    }
+
+    // ----------------------------------------
+    // Initialize
+    // ----------------------------------------
+
+    loadProjects();
+  </script>
+
+  <!-- Menu Mobile:Script -->
+  <script>
+    const toggle = document.getElementById('menu-toggle');
+    const menu   = document.getElementById('mobile-menu');
+
+    toggle.addEventListener('click', () => {
+      const isOpen = toggle.getAttribute('aria-expanded') === 'true';
+      toggle.setAttribute('aria-expanded', String(!isOpen));
+
+      menu.classList.toggle('max-h-0', isOpen);
+      menu.classList.toggle('max-h-96', !isOpen);
+    });
+
+    // Fecha ao clicar em um link
+    menu.querySelectorAll('a').forEach(link =>
+      link.addEventListener('click', () => {
+        toggle.setAttribute('aria-expanded', 'false');
+        menu.classList.add('max-h-0');
+        menu.classList.remove('max-h-96');
+      })
+    );
+  </script>
+
+  <!-- initTypewriter:Script -->
+  <script>
+    (function initTypewriter() {
+      const el     = document.getElementById('typewriter');
+      const caret  = document.querySelector('.typewriter-caret');
+      if (!el) return;
+
+      const text   = "I build functional and modern web experiences.";
+      const speed  = 38;   // ms por caractere — ajuste ao gosto
+      const startDelay = 300; // espera antes de começar
+
+      let i = 0;
+
+      function type() {
+        if (i < text.length) {
+          el.textContent += text.charAt(i);
+          i++;
+          setTimeout(type, speed);
+        } else if (caret) {
+          caret.classList.add('is-done'); // caret fica "parado" ao fim
+        }
+      }
+
+      setTimeout(type, startDelay);
+    })();
+  </script>
+
+  <!-- initAboutTypewriter:Script -->
+  <script>
+    (function initAboutTypewriter() {
+      const section = document.getElementById('about');
+      const title   = section?.querySelector('.about-title');
+      const el      = document.getElementById('about-typewriter');
+      const caret   = section?.querySelector('.about-caret');
+      if (!section || !el) return;
+
+      const text = el.getAttribute('aria-label');
+      const speed = 22;            // ms por caractere (igual hero)
+      const startDelay = 200;
+
+      let started = false;
+
+      function type() {
+        let i = 0;
+        caret.classList.add('is-typing');
+
+        function step() {
+          if (i < text.length) {
+            el.textContent += text.charAt(i);
+            i++;
+            setTimeout(step, speed);
+          } else {
+            caret.classList.remove('is-typing');
+            caret.classList.add('is-done');
+          }
+        }
+        step();
+      }
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting && !started) {
+            started = true;
+            title?.classList.add('is-visible');
+            setTimeout(type, startDelay);
+            observer.disconnect();
+          }
+        });
+      }, { threshold: 0.35 });
+
+      observer.observe(section);
+    })();
+  </script>
+
+</body>
+</html>

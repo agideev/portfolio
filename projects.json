@@ -1,0 +1,26 @@
+[
+  {
+    "name": "Personal Finance v1.2.2",
+    "technologies": ["PHP", "MySQL", "Tailwind CSS"],
+    "description": "A web application for tracking income and expenses, helping users organize their personal finances with clarity.",
+    "image": "assets/img/personalfinance.png",
+    "demo": "financepersonal.wuaze.com",
+    "github": "https://github.com/agideev/personal-finance"
+  },
+  {
+    "name": "Open News v1.0.0",
+    "technologies": ["PHP", "MySQL", "Tailwind CSS"],
+    "description": "A news platform for browsing and reading articles with a clean, responsive interface, featuring voice summaries for every news.",
+    "image": "assets/img/opennews.png",
+    "demo": "opennews.wuaze.com",
+    "github": "https://github.com/agideev/open-news"
+  },
+  {
+    "name": "Zero AI Chat Bot v0.1.0",
+    "technologies": ["Vue.js", "TypeScript", "Tailwind CSS"],
+    "description": "An AI-powered chat interface built with Vue.js and TypeScript, featuring a modern and responsive experience.",
+    "image": "assets/img/zeroai.jpg",
+    "demo": "",
+    "github": "https://github.com/agideev/zero-ai"
+  }
+]
