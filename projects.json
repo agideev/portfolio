@@ -3,7 +3,7 @@
     "name": "Masterquiz AI",
     "technologies": ["PHP", "Tailwind CSS", "Lucide Icons", "Groq API"],
     "description": "An AI-powered quiz generation platform that allows users to create customized questions on any topic by choosing their preferred number of questions.",
-    "image": "assets/img/personalfinance.png/masterquiz-ai.png",
+    "image": "assets/img/masterquiz-ai.png",
     "demo": "",
     "github": "https://github.com/agideev/masterquiz-ai"
   },
